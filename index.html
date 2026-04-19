@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Мастер в Кубе — Монтаж гипсокартона без финиша</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fb;
+            color: #1a2c3e;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        .header {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #e9edf2;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: #5a6e7c;
+        }
+
+        .contacts-small {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contacts-small a {
+            font-weight: 600;
+            text-decoration: none;
+            color: #1f6392;
+            font-size: 1.1rem;
+        }
+
+        /* Герой */
+        .hero {
+            padding: 60px 0 40px;
+            background: linear-gradient(105deg, #ffffff 0%, #f0f5fa 100%);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            background: #ffecb3;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #b45f06;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0a2b3e;
+        }
+
+        .hero-text .highlight {
+            color: #e67e22;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #2c4c6c;
+            margin-bottom: 20px;
+            border-left: 4px solid #e67e22;
+            padding-left: 18px;
+        }
+
+        .list-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .benefit {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #e67e22;
+            color: white;
+            box-shadow: 0 6px 14px rgba(230,126,34,0.25);
+        }
+
+        .btn-primary:hover {
+            background: #cf711f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #1f6392;
+            color: #1f6392;
+            background: transparent;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            background: #d9e2ec;
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #2c4c6c;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23366e96" width="80px" height="80px"><path d="M4 4h16v2H4V4zm2 4h12v2H6V8zm14 4H4v8h16v-8zm-2 6H6v-4h12v4z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center 20%;
+            background-size: 64px;
+        }
+
+        /* секции */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            flex: 1 1 220px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f8;
+            text-align: center;
+        }
+
+        .price-table {
+            background: white;
+            border-radius: 32px;
+            padding: 28px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 1.1rem;
+        }
+
+        .price-row strong {
+            color: #e67e22;
+        }
+
+        .note {
+            background: #fef5e8;
+            padding: 16px 20px;
+            border-radius: 24px;
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        .vk-block {
+            text-align: center;
+            background: #eef2fc;
+            padding: 24px;
+            border-radius: 40px;
+        }
+
+        .vk-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #2b4c7c;
+            padding: 14px 30px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .footer-contacts {
+            background: #0a2b3e;
+            color: white;
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .phone-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .phone-list a {
+            color: #ffbe8c;
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 24px;
+            border-radius: 60px;
+        }
+
+        .max-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 28px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .max-link {
+            background: #f4a261;
+            color: #1e2f3a;
+            padding: 12px 28px;
+            border-radius: 44px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .small-note {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 700px) {
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .phone-list a {
+                font-size: 1.1rem;
+                padding: 8px 16px;
+            }
+            .btn {
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">
+            <h1>Мастер в Кубе</h1>
+            <p>сухой монтаж ГКЛ · без финиша</p>
+        </div>
+        <div class="contacts-small">
+            <a href="tel:89340288301">📞 8 934 028 83 01</a>
+            <a href="tel:89881116493">📞 8 988 111 64 93</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Герой -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge">⚡ Идеально ровно · Без пыли</div>
+                <h2>Стены, потолки, короба <span class="highlight">из гипсокартона</span> за 1–3 дня</h2>
+                <div class="hero-desc">
+                    Только монтаж каркаса и ГКЛ. Вы зовёте отделочника после нас — <strong>экономите до 40% бюджета</strong>.
+                </div>
+                <div class="list-benefits">
+                    <span class="benefit">✅ Аккуратно и быстро </span>
+                    <span class="benefit">✅ Фикс цена за м²</span>
+                    <span class="benefit">✅ Гарантия 12 мес</span>
+                </div>
+                <div class="cta-buttons">
+                    <a href="tel:89340288301" class="btn btn-primary">📞 Позвонить и узнать цену</a>
+                    <a href="https://vk.com/m3mclub236943929" class="btn btn-outline" target="_blank">📸 Портфолио ВК</a>
+                </div>
+            </div>
+            <div class="hero-image">
+               <img src="https://sun9-88.userapi.com/s/v1/ig2/SY5eQUWFYIgcaXGtaY28iTOm2tD9QFZCk_bPgYW5Cl36As6aYjYtP42l3R-fIAfEsdhCqMOyWApA5uiOBzizwNt0.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=yGx6SSY8UyhOX4oNTpj0IrHEi0cuhPkZEdiRrjrv44U&cs=1920x0" style="width: 100%; border-radius: 24px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Что входит в сухой монтаж?</h2>
+            <div class="services-grid">
+                <div class="service-card">🧱 Перегородки из ГКЛ</div>
+                <div class="service-card">⬆️ Многоуровневые потолки</div>
+                <div class="service-card">📦 Короба под вентиляцию/трубы</div>
+                <div class="service-card">🪞 Обшивка стен ГКЛ</div>
+                <div class="service-card">🌀 Арки, ниши, полки</div>
+            </div>
+            <div class="note" style="margin-top: 30px; text-align: center;">
+                ⚠️ Мы НЕ делаем шпаклёвку, грунтовку и поклейку обоев — только идеальный каркас + гипсокартон.
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены ориентир -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💰 Прозрачный расчёт</h2>
+            <div class="price-table">
+                <div class="price-row"><span>Стены (один слой ГКЛ)</span> <strong>от 550 ₽/м²</strong></div>
+                <div class="price-row"><span>Прямой потолок</span> <strong>от 800 ₽/м²</strong></div>
+                <div class="price-row"><span>Короб (пог. метр)</span> <strong>от 700 ₽</strong></div>
+                <div class="price-row"><span>Многоуровневый потолок</span> <strong>индивидуально</strong></div>
+                <div class="note" style="margin-top: 16px;">
+                    🎯 <strong>Точная смета</strong> — после бесплатного замера на объекте. Никаких скрытых доплат.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Соцсети + призыв -->
+    <section class="section">
+        <div class="container vk-block">
+            <h3 style="margin-bottom: 20px;">📲 Больше работ в нашем сообществе</h3>
+            <a href="https://vk.com/m3mclub236943929" class="vk-link" target="_blank">
+                VK.com / Мастер в Кубе → Смотреть фото и отзывы
+            </a>
+            <p style="margin-top: 24px;">Подписывайтесь, там живые примеры и акции</p>
+        </div>
+    </section>
+
+    <!-- Две ссылки на MAX (по заданию) -->
+    <section class="section" style="padding-top: 20px;">
+        <div class="container" style="text-align: center;">
+            <h3 style="margin-bottom: 16px;">👷 Связь с прорабом MAX — быстрое решение</h3>
+            <div class="max-links">
+                <a href="tel:89340288301" class="max-link">📞 MAX (технологии/замер) — 8 934 028 83 01</a>
+                <a href="tel:89881116493" class="max-link">📞 MAX (выезд/смета) — 8 988 111 64 93</a>
+            </div>
+            <p class="small-note">* Нажмите на ссылку, чтобы сразу позвонить специалисту</p>
+        </div>
+    </section>
+
+    <!-- Призыв к действию перед футером -->
+    <section class="section" style="background: #eef2fa; border-radius: 48px; margin: 20px; padding: 40px 20px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 1.8rem;">🔥 Остались вопросы? Звоните!</h2>
+            <div class="phone-list" style="margin: 20px 0 0;">
+                <a href="tel:89340288301">8 934 028 83 01</a>
+                <a href="tel:89064928181">8 906 492 81 81</a>
+                <a href="tel:89881116493">8 988 111 64 93</a>
+            </div>
+            <p style="margin-top: 24px;">Работаем по договору, выезжаем на замер в удобное время</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer-contacts">
+    <div class="container">
+        <h3 style="font-weight: 600; margin-bottom: 12px;">Мастер в Кубе</h3>
+        <p>Сухой монтаж гипсокартона · стены · потолки · короба · без финишной отделки</p>
+        <div class="phone-list" style="margin-top: 18px;">
+            <a href="tel:89340288301">8 934 028 83 01</a>
+            <a href="tel:89881116493">8 988 111 64 93</a>
+        </div>
+        <div style="margin-top: 24px;">
+            <a href="https://vk.com/m3mclub236943929" style="color:#ffbe8c; text-decoration: none;" target="_blank">Наша группа ВКонтакте</a>
+        </div>
+        <p class="small-note" style="margin-top: 32px;">© 2026 — монтаж ГКЛ без финиша. Точный расчёт на замере.</p>
+    </div>
+</footer>
+
+</body>
+</html>
